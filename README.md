@@ -1,11 +1,32 @@
-# SQL基礎演習案件パック
+# SQL学習ポートフォリオ
+
+MySQL 8.0で、自動車保証サービスの仕様変更を設計し、SQLに実装して、テストで支払額まで確かめる学習リポジトリです。SQLを初めて学ぶ方向けに、ネットショップを題材にした基礎演習も収録しています。
+
+## 自動車保証サービスの改定
+
+**3月31日に契約し、改定当日の4月1日に修理した場合、いくら支払うか。** 架空の修理請求1001は費用12万円に対し、契約時の旧規定が適用されて支払額は10万円になります。この判断を、規定の有効期間、契約日、修理日、走行距離からSQLで再現します。
+
+| 見たいもの | 入口 |
+|---|---|
+| 要件、テーブル設計、判定順と実行方法 | [自動車保証のケーススタディ](portfolio/auto-warranty/README.md) |
+| 改定日で旧規定を終了し、新規定を登録する手順 | [改定適用SQL](portfolio/auto-warranty/02b_apply_revision.sql) |
+| 請求ごとの判定から改定の影響試算までの5問 | [演習・結果の読み方](portfolio/auto-warranty/exercises.md) |
+| 境界日・距離上限・適用規定の重複を検査するSQL | [受入テスト](portfolio/auto-warranty/05_verify.sql) |
+
+DockerとBashが使える環境で、リポジトリのルートから次の1行で帳票とテスト結果を再現できます。
+
+```bash
+bash portfolio/auto-warranty/run.sh
+```
+
+## SQL基礎演習案件パック
 
 未経験からサーバー構築エンジニアを目指す学習者向けに作成した、**SQLの基礎を体系的に学べる演習パック**です。
 架空のネットショップ運営会社のデータベースを題材に、`SELECT`の基本から、集計・結合・サブクエリ・
 トランザクション・ビュー/インデックス/ウィンドウ関数まで、初心者が一人でも理解して進められるよう、
 問題・ヒント・模範解答・解説をすべてセットにして構成しています。
 
-## このリポジトリで示したいこと
+### 基礎演習で示したいこと
 
 サーバー構築エンジニアはSQLを書くだけでなく、**データベースサーバーを自分で構築・運用できること**も
 求められます。そのため、このポートフォリオでは単なるSQL問題集ではなく、以下の3点をあわせて示しています。
@@ -17,7 +38,7 @@
 - **わかりやすいドキュメント作成力**：初心者が迷わないよう、環境構築からER図、
   用語の早見表までドキュメントを整備していること
 
-## 使用技術
+### 使用技術
 
 | 分類 | 使用技術 |
 |---|---|
@@ -25,10 +46,10 @@
 | サーバー構築 | Docker / Docker Compose |
 | ドキュメント | Markdown / Mermaid（ER図） |
 
-## クイックスタート
+### 基礎演習のクイックスタート
 
 ```bash
-git clone <このリポジトリのURL>
+git clone https://github.com/ns7jp/sql.git
 cd sql/docker
 docker compose up -d
 docker compose exec mysql mysql -u sql_user -psql_pass sql_exercise
@@ -41,6 +62,7 @@ docker compose exec mysql mysql -u sql_user -psql_pass sql_exercise
 ```text
 sql/
 ├── README.md                    … このファイル
+├── portfolio/auto-warranty/     … 自動車保証改定の設計・実装・テストと演習
 ├── docs/                        … ドキュメント
 │   ├── 00_setup.md              … 環境構築ガイド（Docker Composeでの起動手順）
 │   ├── 01_schema.md             … テーブル構造の解説とER図
